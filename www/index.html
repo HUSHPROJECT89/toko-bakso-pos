@@ -101,12 +101,91 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
+    /* Layout Cetak Struk & Recap (@media print) */
+    #printArea {
+      display: none;
+    }
+
+    @media print {
+      body > *:not(#printArea) {
+        display: none !important;
+      }
+      #printArea {
+        display: block !important;
+        width: 58mm;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 4mm;
+        color: #000000 !important;
+        background: #FFFFFF !important;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 11px;
+        line-height: 1.4;
+      }
+    }
   </style>
 </head>
 <body class="bg-[#F3F4F6] text-[#1F2937] dark:bg-charcoal-950 dark:text-gray-100 transition-colors duration-200 min-h-screen flex flex-col">
 
+  <!-- GERBANG KODE AKSES BUKA TOKO (BAKSO-NO-1) -->
+  <div id="accessGateScreen" class="fixed inset-0 z-50 bg-[#F3F4F6] dark:bg-charcoal-950 flex items-center justify-center p-4 overflow-y-auto transition-colors duration-200">
+    <div class="w-full max-w-md bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-gray-800 rounded-3xl shadow-xl p-6 sm:p-7 animate-scale-in">
+      <div class="flex items-center justify-between gap-2 mb-5">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-amber-500 text-white flex items-center justify-center shadow-sm shadow-amber-500/30">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 11h16a1 1 0 0 1 1 1c0 4.418-3.582 8-8 8h-2c-4.418 0-8-3.582-8-8a1 1 0 0 1 1-1Z"/>
+              <path d="M8 7c0-1.5 1-2 1-3"/>
+              <path d="M12 7c0-1.5 1-2 1-3"/>
+              <path d="M16 7c0-1.5 1-2 1-3"/>
+              <line x1="7" y1="20" x2="17" y2="20"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg font-extrabold tracking-tight">BaksoPOS</h1>
+            <p class="text-xs font-semibold text-gray-500 dark:text-gray-400">Gerbang Pembuka Sesi Kasir</p>
+          </div>
+        </div>
+
+        <button id="gateThemeToggleBtn" type="button" aria-label="Ubah mode gelap atau terang" class="p-2.5 rounded-xl bg-gray-100 dark:bg-charcoal-800 text-gray-700 dark:text-amber-400 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+          <svg class="w-5 h-5 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="w-5 h-5 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+      </div>
+
+      <div class="bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 rounded-2xl p-4 mb-5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">Kode Akses Buka Toko</p>
+            <p class="text-base font-extrabold text-amber-600 dark:text-amber-400 mt-0.5 select-all">BAKSO-NO-1</p>
+          </div>
+          <button id="btnFillAccessCode" type="button" class="px-3 py-2 rounded-xl bg-white dark:bg-charcoal-900 border border-amber-300 dark:border-amber-500/40 text-xs font-bold text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-500/20 transition-colors shrink-0">
+            Isi Kode
+          </button>
+        </div>
+        <p class="text-xs text-gray-600 dark:text-gray-300 mt-2">Masukkan kode akses <span class="font-bold">BAKSO-NO-1</span> untuk mengubah status toko menjadi <span class="font-bold text-emerald-600 dark:text-emerald-400">BUKA</span> dan memulai sesi kasir.</p>
+      </div>
+
+      <form id="accessGateForm" class="space-y-4">
+        <div>
+          <label for="accessCodeInput" class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1.5">Masukkan Kode Akses</label>
+          <input id="accessCodeInput" type="text" autocomplete="off" autocapitalize="characters" placeholder="Contoh: BAKSO-NO-1" class="w-full px-4 py-3.5 rounded-2xl bg-gray-100 dark:bg-charcoal-800 border border-gray-200 dark:border-gray-700 focus:border-amber-500 focus:bg-white dark:focus:bg-charcoal-900 text-base font-extrabold tracking-wider uppercase outline-none transition-all" />
+          <p id="accessCodeError" class="hidden text-xs font-bold text-rose-500 mt-1.5">Kode akses tidak sesuai. Gunakan BAKSO-NO-1 untuk membuka toko.</p>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-base shadow-lg shadow-amber-500/25 transition-all duration-200 active:scale-[0.98]">
+          Buka Toko Sekarang
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- AREA CETAK KHUSUS PRINT (@media print) -->
+  <div id="printArea" aria-hidden="true"></div>
+
   <!-- HEADER & NAVIGASI UTAMA -->
-  <header class="sticky top-0 z-30 bg-white dark:bg-charcoal-900 border-b border-gray-200 dark:border-gray-800 shadow-sm transition-colors duration-200">
+  <header id="appHeader" class="hidden sticky top-0 z-30 bg-white dark:bg-charcoal-900 border-b border-gray-200 dark:border-gray-800 shadow-sm transition-colors duration-200">
     <div class="max-w-[1600px] mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2">
       <!-- Brand Logo & Status Toko -->
       <div class="flex items-center gap-3 min-w-0">
@@ -121,7 +200,7 @@
           </svg>
         </div>
         <div class="min-w-0">
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-none truncate">BaksoPOS</h1>
+          <h2 class="text-base sm:text-lg font-extrabold tracking-tight leading-none truncate">BaksoPOS</h2>
           <div class="flex items-center gap-1.5 mt-1">
             <span id="storeStatusDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
             <span id="storeStatusText" class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 truncate">BUKA</span>
@@ -132,17 +211,21 @@
 
       <!-- Navigasi Tab Desktop / Tablet -->
       <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-1 bg-gray-100 dark:bg-charcoal-800 p-1 rounded-xl">
-        <button data-tab="kasir" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-white dark:bg-charcoal-900 text-amber-600 dark:text-amber-400 shadow-sm">
+        <button data-tab="kasir" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-white dark:bg-charcoal-900 text-amber-600 dark:text-amber-400 shadow-sm">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
           Kasir
         </button>
-        <button data-tab="recap" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-gray-600 dark:text-gray-300 hover:text-charcoal-800 dark:hover:text-white">
+        <button data-tab="hpp" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-gray-600 dark:text-gray-300 hover:text-charcoal-800 dark:hover:text-white">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+          HPP &amp; Laba
+        </button>
+        <button data-tab="recap" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-gray-600 dark:text-gray-300 hover:text-charcoal-800 dark:hover:text-white">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
           Riwayat Recap
         </button>
-        <button data-tab="menu" class="nav-tab flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-gray-600 dark:text-gray-300 hover:text-charcoal-800 dark:hover:text-white">
+        <button data-tab="menu" class="nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-gray-600 dark:text-gray-300 hover:text-charcoal-800 dark:hover:text-white">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-          Pengaturan Menu
+          Menu, QRIS &amp; Bank
         </button>
       </nav>
 
@@ -169,19 +252,23 @@
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
         Kasir
       </button>
+      <button data-tab="hpp" class="nav-tab-mobile flex-1 flex flex-col items-center justify-center py-2.5 gap-1 text-[11px] font-semibold text-gray-500 dark:text-gray-400 border-b-2 border-transparent transition-colors">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="12" x2="12" y1="10" y2="18"/><line x1="8" x2="16" y1="14" y2="14"/></svg>
+        HPP/Laba
+      </button>
       <button data-tab="recap" class="nav-tab-mobile flex-1 flex flex-col items-center justify-center py-2.5 gap-1 text-[11px] font-semibold text-gray-500 dark:text-gray-400 border-b-2 border-transparent transition-colors">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         Recap
       </button>
       <button data-tab="menu" class="nav-tab-mobile flex-1 flex flex-col items-center justify-center py-2.5 gap-1 text-[11px] font-semibold text-gray-500 dark:text-gray-400 border-b-2 border-transparent transition-colors">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-        Menu
+        Pengaturan
       </button>
     </nav>
   </header>
 
   <!-- KONTEN UTAMA -->
-  <main class="flex-1 w-full max-w-[1600px] mx-auto px-3 sm:px-5 py-4 pb-24 lg:pb-6">
+  <main id="appMain" class="hidden flex-1 w-full max-w-[1600px] mx-auto px-3 sm:px-5 py-4 pb-24 lg:pb-6">
 
     <!-- ======================= TAB 1: KASIR ======================= -->
     <section id="view-kasir" class="view-section">
@@ -190,10 +277,14 @@
         <!-- Kolom Kiri: Filter, Pencarian & Grid Menu -->
         <div class="lg:col-span-8 flex flex-col gap-4">
           <!-- Bar Ringkasan Sesi Berjalan -->
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div class="bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-3.5 shadow-sm">
               <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Omzet Sesi Ini</p>
               <p id="sessionOmzet" class="text-base sm:text-lg font-extrabold text-amber-600 dark:text-amber-400 mt-0.5 truncate">Rp 0</p>
+            </div>
+            <div class="bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-3.5 shadow-sm">
+              <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Est. Laba Bersih</p>
+              <p id="sessionProfit" class="text-base sm:text-lg font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5 truncate">Rp 0</p>
             </div>
             <div class="bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-3.5 shadow-sm">
               <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Total Transaksi</p>
@@ -201,7 +292,7 @@
             </div>
             <div class="hidden sm:block bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-3.5 shadow-sm">
               <p class="text-xs font-medium text-gray-500 dark:text-gray-400">Waktu Buka</p>
-              <p id="sessionOpenDisplay" class="text-base sm:text-lg font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5 truncate">-</p>
+              <p id="sessionOpenDisplay" class="text-base sm:text-lg font-extrabold text-amber-600 dark:text-amber-400 mt-0.5 truncate">-</p>
             </div>
           </div>
 
@@ -241,12 +332,133 @@
       </div>
     </section>
 
-    <!-- ======================= TAB 2: RIWAYAT RECAP ======================= -->
+    <!-- ======================= TAB 2: PENGHITUNG HPP & LABA ======================= -->
+    <section id="view-hpp" class="view-section hidden space-y-4">
+      <div>
+        <h2 class="text-xl font-extrabold tracking-tight">Penghitung HPP &amp; Estimasi Laba</h2>
+        <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">Hitung modal bahan per porsi, margin keuntungan, dan proyeksi laba harian maupun bulanan.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Kalkulator Rincian Bahan & Harga Jual -->
+        <div class="lg:col-span-7 bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-extrabold">Kalkulator Rincian Bahan per Menu</h3>
+              <p class="text-xs text-gray-500 dark:text-gray-400">Pilih menu, atur rincian bahannya, lalu simpan agar HPP menu otomatis terupdate.</p>
+            </div>
+            <button id="btnAddIngredientRow" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition-colors shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Tambah Bahan
+            </button>
+          </div>
+
+          <div class="bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-end gap-3">
+            <div class="flex-1 min-w-0">
+              <label for="calcMenuSelect" class="block text-[11px] font-bold text-amber-700 dark:text-amber-300 uppercase mb-1">Pilih Menu yang Dihitung</label>
+              <select id="calcMenuSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-charcoal-900 border border-amber-300 dark:border-amber-500/40 focus:border-amber-500 text-sm font-bold outline-none">
+                <!-- Diisi oleh JS -->
+              </select>
+            </div>
+            <button id="btnSaveHppToMenu" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition-colors shrink-0">
+              Simpan HPP ke Menu
+            </button>
+          </div>
+
+          <div id="ingredientRowsContainer" class="space-y-2.5">
+            <!-- Diisi oleh JS -->
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-gray-100 dark:border-gray-800">
+            <div>
+              <label for="calcSellingPriceInput" class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1.5">Rencana Harga Jual (Rp)</label>
+              <input id="calcSellingPriceInput" type="number" inputmode="numeric" min="0" step="500" value="22000" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-100 dark:bg-charcoal-800 border border-gray-200 dark:border-gray-700 focus:border-amber-500 text-sm font-extrabold outline-none" />
+            </div>
+            <div>
+              <label for="calcTargetMarginInput" class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1.5">Target Margin Laba (%)</label>
+              <input id="calcTargetMarginInput" type="number" inputmode="numeric" min="1" max="90" value="40" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-100 dark:bg-charcoal-800 border border-gray-200 dark:border-gray-700 focus:border-amber-500 text-sm font-extrabold outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Ringkasan Hasil HPP, Margin & Proyeksi Laba -->
+        <div class="lg:col-span-5 bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+          <h3 class="text-base font-extrabold">Hasil Perhitungan &amp; Proyeksi</h3>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-gray-50 dark:bg-charcoal-800 rounded-2xl p-3.5">
+              <p class="text-xs font-semibold text-gray-500 dark:text-gray-400">Total HPP / Porsi</p>
+              <p id="calcTotalHpp" class="text-lg font-extrabold text-charcoal-800 dark:text-white mt-0.5">Rp 0</p>
+            </div>
+            <div class="bg-emerald-50 dark:bg-emerald-500/10 rounded-2xl p-3.5">
+              <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">Laba Bersih / Porsi</p>
+              <p id="calcProfitPerPortion" class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">Rp 0</p>
+            </div>
+            <div class="bg-amber-50 dark:bg-amber-500/10 rounded-2xl p-3.5">
+              <p class="text-xs font-semibold text-amber-700 dark:text-amber-300">Margin Aktual</p>
+              <p id="calcActualMargin" class="text-lg font-extrabold text-amber-600 dark:text-amber-400 mt-0.5">0%</p>
+            </div>
+            <div class="bg-gray-50 dark:bg-charcoal-800 rounded-2xl p-3.5">
+              <p class="text-xs font-semibold text-gray-500 dark:text-gray-400">Saran Harga Jual</p>
+              <p id="calcRecommendedPrice" class="text-lg font-extrabold text-charcoal-800 dark:text-white mt-0.5">Rp 0</p>
+            </div>
+          </div>
+
+          <!-- Simulasi Proyeksi Harian & Bulanan -->
+          <div class="border-t border-gray-100 dark:border-gray-800 pt-4 space-y-3">
+            <div>
+              <label for="calcDailyPortionsInput" class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1.5">Estimasi Porsi Terjual / Hari</label>
+              <input id="calcDailyPortionsInput" type="number" inputmode="numeric" min="1" value="60" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-100 dark:bg-charcoal-800 border border-gray-200 dark:border-gray-700 focus:border-amber-500 text-sm font-extrabold outline-none" />
+            </div>
+
+            <div class="bg-gray-50 dark:bg-charcoal-800/70 rounded-2xl p-3.5 space-y-2 text-sm">
+              <div class="flex justify-between">
+                <span class="text-gray-500 dark:text-gray-400">Estimasi Omzet Harian</span>
+                <span id="calcDailyOmzet" class="font-bold">Rp 0</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-500 dark:text-gray-400">Estimasi Laba Bersih / Hari</span>
+                <span id="calcDailyProfit" class="font-extrabold text-emerald-600 dark:text-emerald-400">Rp 0</span>
+              </div>
+              <div class="flex justify-between pt-2 border-t border-gray-200 dark:border-gray-700">
+                <span class="text-gray-500 dark:text-gray-400">Estimasi Laba / Bulan (30 Hari)</span>
+                <span id="calcMonthlyProfit" class="font-extrabold text-amber-600 dark:text-amber-400">Rp 0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabel Ringkasan HPP & Laba Seluruh Menu -->
+      <div class="bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-gray-800 rounded-2xl shadow-sm overflow-hidden">
+        <div class="px-4 py-3.5 border-b border-gray-100 dark:border-gray-800">
+          <h3 class="text-base font-extrabold">Analisis HPP &amp; Laba per Menu Tersimpan</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-charcoal-800/60 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                <th class="px-4 py-3">Menu</th>
+                <th class="px-4 py-3">Harga Jual</th>
+                <th class="px-4 py-3">HPP / Modal</th>
+                <th class="px-4 py-3">Laba / Porsi</th>
+                <th class="px-4 py-3 text-right">Margin</th>
+              </tr>
+            </thead>
+            <tbody id="hppMenuTableBody" class="divide-y divide-gray-100 dark:divide-gray-800 text-sm">
+              <!-- Diisi oleh JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= TAB 3: RIWAYAT RECAP ======================= -->
     <section id="view-recap" class="view-section hidden">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <div>
           <h2 class="text-xl font-extrabold tracking-tight">Riwayat Recap Harian</h2>
-          <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">Laporan tutup toko yang tersimpan 100% offline di perangkat ini.</p>
+          <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">Laporan tutup toko beserta omzet, HPP, estimasi laba bersih, dan rincian pembayaran.</p>
         </div>
         <button id="btnViewLiveSummary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold shadow-sm transition-all duration-200 active:scale-95">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -265,35 +477,87 @@
       </div>
     </section>
 
-    <!-- ======================= TAB 3: PENGATURAN MENU ======================= -->
-    <section id="view-menu" class="view-section hidden">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-        <div>
-          <h2 class="text-xl font-extrabold tracking-tight">Pengaturan Menu</h2>
-          <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">Kelola daftar menu Toko Bakso tanpa batas stok. Perubahan otomatis tersimpan offline.</p>
+    <!-- ======================= TAB 4: PENGATURAN MENU, QRIS & BANK ======================= -->
+    <section id="view-menu" class="view-section hidden space-y-6">
+      <!-- Bagian A: CRUD Menu -->
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-xl font-extrabold tracking-tight">Pengaturan Menu</h2>
+            <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400">Kelola daftar menu Toko Bakso, harga jual, dan HPP modal per porsi tanpa batas stok.</p>
+          </div>
+          <button id="btnAddMenu" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold shadow-sm transition-all duration-200 active:scale-95">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Tambah Menu Baru
+          </button>
         </div>
-        <button id="btnAddMenu" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold shadow-sm transition-all duration-200 active:scale-95">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          Tambah Menu Baru
-        </button>
+
+        <div class="bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-gray-800 rounded-2xl shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-charcoal-800/60 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                  <th class="px-4 py-3.5">Nama Menu</th>
+                  <th class="px-4 py-3.5">Kategori</th>
+                  <th class="px-4 py-3.5">Harga Jual</th>
+                  <th class="px-4 py-3.5">HPP &amp; Laba</th>
+                  <th class="px-4 py-3.5 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="menuManageTableBody" class="divide-y divide-gray-100 dark:divide-gray-800 text-sm">
+                <!-- Diisi oleh JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
 
-      <!-- Tabel / Daftar Menu Responsif -->
-      <div class="bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-gray-800 rounded-2xl shadow-sm overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-charcoal-800/60 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                <th class="px-4 py-3.5">Nama Menu</th>
-                <th class="px-4 py-3.5">Kategori</th>
-                <th class="px-4 py-3.5">Harga</th>
-                <th class="px-4 py-3.5 text-right">Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="menuManageTableBody" class="divide-y divide-gray-100 dark:divide-gray-800 text-sm">
-              <!-- Diisi oleh JS -->
-            </tbody>
-          </table>
+      <!-- Bagian B: Upload QRIS & Daftar Bank Transfer -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <!-- Upload & Pratinjau QRIS -->
+        <div class="lg:col-span-5 bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+          <div>
+            <h3 class="text-base font-extrabold">QRIS Toko</h3>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Unggah gambar QRIS agar tampil otomatis saat kasir memilih metode pembayaran QRIS.</p>
+          </div>
+
+          <div>
+            <label for="qrisMerchantLabelInput" class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1.5">Label / Nama Merchant QRIS</label>
+            <input id="qrisMerchantLabelInput" type="text" placeholder="Contoh: Bakso Mas Budi QRIS" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-100 dark:bg-charcoal-800 border border-gray-200 dark:border-gray-700 focus:border-amber-500 text-sm font-semibold outline-none" />
+          </div>
+
+          <div id="qrisPreviewBox" class="border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-2xl p-4 text-center bg-gray-50 dark:bg-charcoal-800/50">
+            <!-- Diisi oleh JS -->
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <label for="qrisFileInput" class="flex-1 cursor-pointer inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold transition-colors text-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Upload / Ganti QRIS
+            </label>
+            <input id="qrisFileInput" type="file" accept="image/*" class="hidden" />
+            <button id="btnRemoveQris" type="button" class="px-4 py-2.5 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-100 text-xs sm:text-sm font-bold transition-colors">
+              Hapus
+            </button>
+          </div>
+        </div>
+
+        <!-- Manajemen Rekening Bank -->
+        <div class="lg:col-span-7 bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-extrabold">Rekening Bank Transfer</h3>
+              <p class="text-xs text-gray-500 dark:text-gray-400">Kelola daftar rekening bank yang ditampilkan saat pembayaran Transfer dan pada struk.</p>
+            </div>
+            <button id="btnAddBank" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition-colors shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Tambah Bank
+            </button>
+          </div>
+
+          <div id="bankListContainer" class="space-y-2.5">
+            <!-- Diisi oleh JS -->
+          </div>
         </div>
       </div>
     </section>
@@ -334,15 +598,15 @@
   <!-- MODAL PEMBAYARAN -->
   <div id="paymentModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
     <div class="modal-backdrop absolute inset-0 bg-black/60 backdrop-blur-[2px] animate-fade-in"></div>
-    <div class="relative w-full max-w-md bg-white dark:bg-charcoal-900 rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-800 overflow-hidden animate-scale-in">
-      <div class="px-5 py-4 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
+    <div class="relative w-full max-w-md bg-white dark:bg-charcoal-900 rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-800 overflow-hidden animate-scale-in max-h-[92vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between shrink-0">
         <h3 class="text-lg font-extrabold">Proses Pembayaran</h3>
         <button data-close-modal="paymentModal" type="button" aria-label="Tutup modal" class="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-charcoal-800 transition-colors">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
 
-      <div class="p-5 space-y-4">
+      <div class="p-5 space-y-4 overflow-y-auto">
         <div class="bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 rounded-2xl p-4 text-center">
           <p class="text-xs font-semibold text-amber-700 dark:text-amber-300 uppercase tracking-wider">Total Tagihan</p>
           <p id="payModalTotal" class="text-3xl font-extrabold text-amber-600 dark:text-amber-400 mt-1">Rp 0</p>
@@ -389,9 +653,14 @@
           <p id="cashErrorMsg" class="hidden text-xs font-semibold text-rose-500">Nominal uang diterima kurang dari total tagihan.</p>
         </div>
 
-        <!-- Info Non-Cash -->
-        <div id="nonCashInfoSection" class="hidden bg-gray-50 dark:bg-charcoal-800 rounded-2xl p-4 text-center">
-          <p id="nonCashInfoText" class="text-sm font-semibold text-gray-700 dark:text-gray-300">Transaksi akan ditandai otomatis sebagai pembayaran QRIS.</p>
+        <!-- Info QRIS -->
+        <div id="qrisPaymentSection" class="hidden bg-gray-50 dark:bg-charcoal-800/70 border border-gray-200 dark:border-gray-700 rounded-2xl p-4 text-center space-y-2">
+          <!-- Diisi oleh JS -->
+        </div>
+
+        <!-- Info Transfer Bank -->
+        <div id="transferPaymentSection" class="hidden bg-gray-50 dark:bg-charcoal-800/70 border border-gray-200 dark:border-gray-700 rounded-2xl p-3.5 space-y-2.5">
+          <!-- Diisi oleh JS -->
         </div>
 
         <button id="btnConfirmPayment" type="button" class="w-full py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-base shadow-lg shadow-amber-500/25 transition-all duration-200 active:scale-[0.98]">
@@ -404,17 +673,17 @@
   <!-- MODAL STRUK TRANSAKSI -->
   <div id="receiptModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
     <div class="modal-backdrop absolute inset-0 bg-black/60 backdrop-blur-[2px] animate-fade-in"></div>
-    <div class="relative w-full max-w-sm bg-white dark:bg-charcoal-900 rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-800 overflow-hidden animate-scale-in">
-      <div class="p-6 text-center border-b border-dashed border-gray-200 dark:border-gray-700">
-        <div class="w-12 h-12 mx-auto rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3">
+    <div class="relative w-full max-w-sm bg-white dark:bg-charcoal-900 rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-800 overflow-hidden animate-scale-in max-h-[92vh] flex flex-col">
+      <div class="p-5 text-center border-b border-dashed border-gray-200 dark:border-gray-700 shrink-0">
+        <div class="w-12 h-12 mx-auto rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-2.5">
           <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
         </div>
         <h3 class="text-lg font-extrabold">Pembayaran Berhasil</h3>
         <p id="receiptMeta" class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">-</p>
       </div>
 
-      <div class="p-5 space-y-3 text-sm">
-        <div id="receiptItemsList" class="space-y-2 max-h-48 overflow-y-auto pr-1">
+      <div class="p-5 space-y-3 text-sm overflow-y-auto">
+        <div id="receiptItemsList" class="space-y-2">
           <!-- Diisi JS -->
         </div>
 
@@ -427,6 +696,10 @@
             <span>Metode Pembayaran</span>
             <span id="receiptMethod" class="font-bold text-charcoal-800 dark:text-white">-</span>
           </div>
+          <div id="receiptChannelRow" class="hidden flex justify-between text-xs text-gray-500 dark:text-gray-400">
+            <span>Detail Pembayaran</span>
+            <span id="receiptChannelDetail" class="font-bold text-charcoal-800 dark:text-white text-right">-</span>
+          </div>
           <div id="receiptCashRow" class="flex justify-between text-xs text-gray-500 dark:text-gray-400">
             <span>Uang Diterima</span>
             <span id="receiptPaid" class="font-bold text-charcoal-800 dark:text-white">Rp 0</span>
@@ -438,8 +711,12 @@
         </div>
       </div>
 
-      <div class="p-5 pt-0">
-        <button id="btnNewTransaction" type="button" class="w-full py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm shadow-lg shadow-amber-500/25 transition-all active:scale-[0.98]">
+      <div class="p-5 pt-2 grid grid-cols-2 gap-2.5 shrink-0">
+        <button id="btnPrintReceipt" type="button" class="py-3 rounded-2xl bg-gray-100 dark:bg-charcoal-800 hover:bg-gray-200 dark:hover:bg-gray-700 font-extrabold text-sm flex items-center justify-center gap-1.5 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+          Cetak Struk
+        </button>
+        <button id="btnNewTransaction" type="button" class="py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm shadow-lg shadow-amber-500/25 transition-all active:scale-[0.98]">
           Transaksi Baru
         </button>
       </div>
@@ -454,7 +731,7 @@
         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
       </div>
       <h3 class="text-lg font-extrabold">Tutup Toko Sekarang?</h3>
-      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1.5">Sesi kasir hari ini akan ditutup dan laporan Recap Harian akan disimpan otomatis ke riwayat.</p>
+      <p class="text-sm text-gray-500 dark:text-gray-400 mt-1.5">Sesi kasir hari ini akan ditutup, Recap Harian disimpan ke riwayat, dan gerbang kode akses <span class="font-bold">BAKSO-NO-1</span> akan dikunci kembali.</p>
       <div class="grid grid-cols-2 gap-3 mt-5">
         <button data-close-modal="closeStoreConfirmModal" type="button" class="py-3 rounded-xl bg-gray-100 dark:bg-charcoal-800 font-bold text-sm hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">Batal</button>
         <button id="btnConfirmCloseStore" type="button" class="py-3 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm shadow-sm transition-colors">Ya, Tutup Toko</button>
@@ -478,8 +755,12 @@
       <div id="recapModalBody" class="p-5 overflow-y-auto space-y-4">
         <!-- Diisi JS -->
       </div>
-      <div class="p-4 border-t border-gray-100 dark:border-gray-800 shrink-0">
-        <button id="recapModalActionBtn" data-close-modal="recapModal" type="button" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm transition-colors">Tutup</button>
+      <div class="p-4 border-t border-gray-100 dark:border-gray-800 grid grid-cols-2 gap-2.5 shrink-0">
+        <button id="btnPrintRecap" type="button" class="py-3 rounded-xl bg-gray-100 dark:bg-charcoal-800 hover:bg-gray-200 dark:hover:bg-gray-700 font-bold text-sm flex items-center justify-center gap-1.5 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+          Cetak Recap
+        </button>
+        <button id="recapModalActionBtn" data-close-modal="recapModal" type="button" class="py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm transition-colors">Tutup</button>
       </div>
     </div>
   </div>
@@ -509,13 +790,55 @@
             <option value="Topping">Topping</option>
           </select>
         </div>
-        <div>
-          <label for="menuPriceInput" class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1.5">Harga (Rp)</label>
-          <input id="menuPriceInput" type="number" inputmode="numeric" required min="500" step="500" placeholder="20000" class="w-full px-4 py-3 rounded-xl bg-gray-100 dark:bg-charcoal-800 border border-gray-200 dark:border-gray-700 focus:border-amber-500 text-sm outline-none" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="menuPriceInput" class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1.5">Harga Jual (Rp)</label>
+            <input id="menuPriceInput" type="number" inputmode="numeric" required min="500" step="500" placeholder="20000" class="w-full px-4 py-3 rounded-xl bg-gray-100 dark:bg-charcoal-800 border border-gray-200 dark:border-gray-700 focus:border-amber-500 text-sm outline-none" />
+          </div>
+          <div>
+            <label for="menuHppInput" class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1.5">HPP / Modal (Rp)</label>
+            <input id="menuHppInput" type="number" inputmode="numeric" required min="0" step="500" placeholder="11000" class="w-full px-4 py-3 rounded-xl bg-gray-100 dark:bg-charcoal-800 border border-gray-200 dark:border-gray-700 focus:border-amber-500 text-sm outline-none" />
+          </div>
         </div>
-        <div class="grid grid-cols-2 gap-3 pt-2">
+        <div class="bg-gray-50 dark:bg-charcoal-800/70 rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
+          <span class="font-semibold text-gray-500 dark:text-gray-400">Estimasi Laba / Porsi</span>
+          <span id="menuFormProfitPreview" class="font-extrabold text-emerald-600 dark:text-emerald-400">Rp 0 (0%)</span>
+        </div>
+        <div class="grid grid-cols-2 gap-3 pt-1">
           <button data-close-modal="menuFormModal" type="button" class="py-3 rounded-xl bg-gray-100 dark:bg-charcoal-800 font-bold text-sm hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">Batal</button>
           <button type="submit" class="py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-sm transition-colors">Simpan Menu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH / EDIT BANK -->
+  <div id="bankFormModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div class="modal-backdrop absolute inset-0 bg-black/60 backdrop-blur-[2px] animate-fade-in"></div>
+    <div class="relative w-full max-w-md bg-white dark:bg-charcoal-900 rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-800 overflow-hidden animate-scale-in">
+      <div class="px-5 py-4 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
+        <h3 id="bankFormTitle" class="text-lg font-extrabold">Tambah Rekening Bank</h3>
+        <button data-close-modal="bankFormModal" type="button" aria-label="Tutup modal" class="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-charcoal-800 transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="bankForm" class="p-5 space-y-4">
+        <input id="bankIdInput" type="hidden" />
+        <div>
+          <label for="bankNameInput" class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1.5">Nama Bank</label>
+          <input id="bankNameInput" type="text" required placeholder="Contoh: BCA / BRI / Mandiri" class="w-full px-4 py-3 rounded-xl bg-gray-100 dark:bg-charcoal-800 border border-gray-200 dark:border-gray-700 focus:border-amber-500 text-sm outline-none" />
+        </div>
+        <div>
+          <label for="bankNumberInput" class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1.5">Nomor Rekening</label>
+          <input id="bankNumberInput" type="text" inputmode="numeric" required placeholder="Contoh: 1234567890" class="w-full px-4 py-3 rounded-xl bg-gray-100 dark:bg-charcoal-800 border border-gray-200 dark:border-gray-700 focus:border-amber-500 text-sm font-bold outline-none" />
+        </div>
+        <div>
+          <label for="bankHolderInput" class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-1.5">Atas Nama</label>
+          <input id="bankHolderInput" type="text" required placeholder="Contoh: Toko Bakso Mas Budi" class="w-full px-4 py-3 rounded-xl bg-gray-100 dark:bg-charcoal-800 border border-gray-200 dark:border-gray-700 focus:border-amber-500 text-sm outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <button data-close-modal="bankFormModal" type="button" class="py-3 rounded-xl bg-gray-100 dark:bg-charcoal-800 font-bold text-sm hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">Batal</button>
+          <button type="submit" class="py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-sm transition-colors">Simpan Bank</button>
         </div>
       </form>
     </div>
@@ -548,25 +871,92 @@
       // =========================================================================
       // 1. KONFIGURASI & STORAGE KEYS
       // =========================================================================
+      const ACCESS_CODE = 'BAKSO-NO-1';
+
       const STORAGE_KEYS = {
         THEME: 'baksopos_theme',
         MENU: 'baksopos_menu',
         SESSION: 'baksopos_session',
         CART: 'baksopos_cart',
-        RECAP_HISTORY: 'baksopos_recap_history'
+        RECAP_HISTORY: 'baksopos_recap_history',
+        QRIS: 'baksopos_qris',
+        BANKS: 'baksopos_banks',
+        HPP_CALC: 'baksopos_hpp_calc'
       };
 
       const CATEGORIES = ['Semua', 'Bakso', 'Mie', 'Minuman', 'Topping'];
 
       const DEFAULT_MENUS = [
-        { id: 'm1', name: 'Bakso Urat', category: 'Bakso', price: 20000 },
-        { id: 'm2', name: 'Bakso Halus', category: 'Bakso', price: 18000 },
-        { id: 'm3', name: 'Bakso Beranak', category: 'Bakso', price: 30000 },
-        { id: 'm4', name: 'Mie Ayam Bakso', category: 'Mie', price: 22000 },
-        { id: 'm5', name: 'Es Teh Manis', category: 'Minuman', price: 5000 },
-        { id: 'm6', name: 'Es Jeruk', category: 'Minuman', price: 7000 },
-        { id: 'm7', name: 'Pangsit Goreng', category: 'Topping', price: 4000 }
+        {
+          id: 'm1', name: 'Bakso Urat', category: 'Bakso', price: 20000, hpp: 11000,
+          ingredients: [
+            { id: 'm1_i1', name: 'Daging Sapi & Urat', cost: 7000 },
+            { id: 'm1_i2', name: 'Kuah, Bumbu & Mie', cost: 2500 },
+            { id: 'm1_i3', name: 'Sayur & Kemasan', cost: 1500 }
+          ]
+        },
+        {
+          id: 'm2', name: 'Bakso Halus', category: 'Bakso', price: 18000, hpp: 9500,
+          ingredients: [
+            { id: 'm2_i1', name: 'Daging Sapi Giling', cost: 6000 },
+            { id: 'm2_i2', name: 'Kuah & Bumbu', cost: 2000 },
+            { id: 'm2_i3', name: 'Sayur & Kemasan', cost: 1500 }
+          ]
+        },
+        {
+          id: 'm3', name: 'Bakso Beranak', category: 'Bakso', price: 30000, hpp: 17500,
+          ingredients: [
+            { id: 'm3_i1', name: 'Bakso Besar & Isian', cost: 12000 },
+            { id: 'm3_i2', name: 'Kuah, Mie & Bumbu', cost: 3500 },
+            { id: 'm3_i3', name: 'Kemasan & Pelengkap', cost: 2000 }
+          ]
+        },
+        {
+          id: 'm4', name: 'Mie Ayam Bakso', category: 'Mie', price: 22000, hpp: 12000,
+          ingredients: [
+            { id: 'm4_i1', name: 'Mie Basah & Ayam', cost: 6500 },
+            { id: 'm4_i2', name: 'Bakso Pendamping', cost: 3500 },
+            { id: 'm4_i3', name: 'Sayur, Bumbu & Kemasan', cost: 2000 }
+          ]
+        },
+        {
+          id: 'm5', name: 'Es Teh Manis', category: 'Minuman', price: 5000, hpp: 1500,
+          ingredients: [
+            { id: 'm5_i1', name: 'Teh & Gula', cost: 800 },
+            { id: 'm5_i2', name: 'Es Batu & Gelas/Sedotan', cost: 700 }
+          ]
+        },
+        {
+          id: 'm6', name: 'Es Jeruk', category: 'Minuman', price: 7000, hpp: 2500,
+          ingredients: [
+            { id: 'm6_i1', name: 'Jeruk Peras & Gula', cost: 1800 },
+            { id: 'm6_i2', name: 'Es Batu & Gelas', cost: 700 }
+          ]
+        },
+        {
+          id: 'm7', name: 'Pangsit Goreng', category: 'Topping', price: 4000, hpp: 1800,
+          ingredients: [
+            { id: 'm7_i1', name: 'Kulit Pangsit & Isian', cost: 1200 },
+            { id: 'm7_i2', name: 'Minyak Goreng & Kemasan', cost: 600 }
+          ]
+        }
       ];
+
+      const DEFAULT_BANKS = [
+        { id: 'b1', bankName: 'BCA', accountNumber: '7820914510', accountHolder: 'Toko Bakso Berkah' },
+        { id: 'b2', bankName: 'BRI', accountNumber: '004501089234502', accountHolder: 'Toko Bakso Berkah' }
+      ];
+
+      const DEFAULT_HPP_CALC = {
+        ingredients: [
+          { id: 'ing1', name: 'Daging Sapi & Tetelan', cost: 7500 },
+          { id: 'ing2', name: 'Tepung, Bumbu & Kuah', cost: 2500 },
+          { id: 'ing3', name: 'Mie, Sayur & Kemasan', cost: 2000 }
+        ],
+        sellingPrice: 22000,
+        targetMargin: 40,
+        dailyPortions: 60
+      };
 
       // State Aplikasi
       let state = {
@@ -574,11 +964,18 @@
         selectedCategory: 'Semua',
         searchQuery: '',
         paymentMethod: 'Cash',
+        selectedBankId: null,
+        lastReceiptTx: null,
+        lastDisplayedRecap: null,
         menuToDeleteId: null,
         menus: [],
         cart: [],
         session: null,
-        recapHistory: []
+        recapHistory: [],
+        qris: { label: 'QRIS Toko Bakso', imageDataUrl: '' },
+        banks: [],
+        hppCalc: null,
+        selectedHppMenuId: null
       };
 
       // =========================================================================
@@ -625,6 +1022,19 @@
         } catch (err) {
           return fallback;
         }
+      };
+
+      const getMenuHpp = (menuId) => {
+        const found = state.menus.find((m) => m.id === menuId);
+        return found ? Number(found.hpp) || 0 : 0;
+      };
+
+      const calcProfitInfo = (price, hpp) => {
+        const p = Number(price) || 0;
+        const c = Number(hpp) || 0;
+        const profit = p - c;
+        const margin = p > 0 ? Math.round((profit / p) * 100) : 0;
+        return { profit, margin };
       };
 
       // Toast Notification Kustom (Pengganti alert)
@@ -682,7 +1092,7 @@
       };
 
       // =========================================================================
-      // 3. INISIALISASI DATA & OTOMATISASI BUKA TOKO
+      // 3. INISIALISASI DATA & GERBANG KODE AKSES BUKA TOKO
       // =========================================================================
       const initTheme = () => {
         const savedTheme = loadLS(STORAGE_KEYS.THEME, 'light');
@@ -693,11 +1103,11 @@
         }
       };
 
-      const startNewSession = () => {
+      const startNewSession = (markOpen = true) => {
         state.session = {
           id: generateId('sesi'),
-          isOpen: true,
-          openedAt: new Date().toISOString(),
+          isOpen: markOpen,
+          openedAt: markOpen ? new Date().toISOString() : null,
           closedAt: null,
           transactions: []
         };
@@ -705,20 +1115,85 @@
       };
 
       const initData = () => {
-        state.menus = loadLS(STORAGE_KEYS.MENU, null);
-        if (!Array.isArray(state.menus) || state.menus.length === 0) {
+        const loadedMenus = loadLS(STORAGE_KEYS.MENU, null);
+        if (!Array.isArray(loadedMenus) || loadedMenus.length === 0) {
           state.menus = [...DEFAULT_MENUS];
           saveLS(STORAGE_KEYS.MENU, state.menus);
+        } else {
+          state.menus = loadedMenus.map((m) => ({
+            ...m,
+            hpp: Number(m.hpp) || 0,
+            ingredients: Array.isArray(m.ingredients) && m.ingredients.length > 0
+              ? m.ingredients
+              : [{ id: generateId('ing'), name: 'Bahan Utama', cost: Number(m.hpp) || 0 }]
+          }));
         }
+        state.selectedHppMenuId = state.menus[0] ? state.menus[0].id : null;
+        const loadedQris = loadLS(STORAGE_KEYS.QRIS, null);
+        state.qris = loadedQris && typeof loadedQris === 'object'
+          ? { label: loadedQris.label || 'QRIS Toko Bakso', imageDataUrl: loadedQris.imageDataUrl || '' }
+          : { label: 'QRIS Toko Bakso', imageDataUrl: '' };
 
-        state.cart = loadLS(STORAGE_KEYS.CART, []);
-        state.recapHistory = loadLS(STORAGE_KEYS.RECAP_HISTORY, []);
+        const loadedBanks = loadLS(STORAGE_KEYS.BANKS, null);
+        if (!Array.isArray(loadedBanks)) {
+          state.banks = [...DEFAULT_BANKS];
+          saveLS(STORAGE_KEYS.BANKS, state.banks);
+        } else {
+          state.banks = loadedBanks;
+        }
+        state.selectedBankId = state.banks[0] ? state.banks[0].id : null;
+
+        const loadedCalc = loadLS(STORAGE_KEYS.HPP_CALC, null);
+        state.hppCalc = loadedCalc && typeof loadedCalc === 'object'
+          ? {
+              ingredients: Array.isArray(loadedCalc.ingredients) ? loadedCalc.ingredients : [...DEFAULT_HPP_CALC.ingredients],
+              sellingPrice: Number(loadedCalc.sellingPrice) || DEFAULT_HPP_CALC.sellingPrice,
+              targetMargin: Number(loadedCalc.targetMargin) || DEFAULT_HPP_CALC.targetMargin,
+              dailyPortions: Number(loadedCalc.dailyPortions) || DEFAULT_HPP_CALC.dailyPortions
+            }
+          : JSON.parse(JSON.stringify(DEFAULT_HPP_CALC));
+
         state.session = loadLS(STORAGE_KEYS.SESSION, null);
-
-        // Otomatisasi Buka Toko: jika belum ada sesi atau sesi sebelumnya sudah ditutup
-        if (!state.session || !state.session.isOpen) {
-          startNewSession();
+        if (!state.session) {
+          startNewSession(false);
         }
+      };
+
+      const syncGateVisibility = () => {
+        const gate = document.getElementById('accessGateScreen');
+        const header = document.getElementById('appHeader');
+        const main = document.getElementById('appMain');
+
+        if (state.session && state.session.isOpen) {
+          gate.classList.add('hidden');
+          header.classList.remove('hidden');
+          main.classList.remove('hidden');
+          renderCart();
+        } else {
+          gate.classList.remove('hidden');
+          header.classList.add('hidden');
+          main.classList.add('hidden');
+          document.getElementById('mobileCartBar').classList.add('hidden');
+          document.getElementById('accessCodeInput').value = '';
+          document.getElementById('accessCodeError').classList.add('hidden');
+        }
+      };
+
+      const handleUnlockStore = (rawCode) => {
+        const cleanCode = String(rawCode || '').trim().toUpperCase();
+        if (cleanCode !== ACCESS_CODE) {
+          document.getElementById('accessCodeError').classList.remove('hidden');
+          showToast('Kode akses salah. Masukkan BAKSO-NO-1', 'error');
+          return;
+        }
+
+        document.getElementById('accessCodeError').classList.add('hidden');
+        if (!state.session || !state.session.isOpen) {
+          startNewSession(true);
+        }
+        updateHeaderStatus();
+        syncGateVisibility();
+        showToast('Toko BUKA! Sesi kasir dimulai');
       };
 
       // =========================================================================
@@ -737,13 +1212,35 @@
       // =========================================================================
       // 5. RENDERING UI
       // =========================================================================
+      const getSessionFinancials = (sessionObj) => {
+        const txs = (sessionObj && sessionObj.transactions) || [];
+        let omzet = 0;
+        let totalHpp = 0;
+
+        txs.forEach((tx) => {
+          omzet += Number(tx.total) || 0;
+          (tx.items || []).forEach((it) => {
+            const unitHpp = typeof it.hpp === 'number' ? it.hpp : getMenuHpp(it.id);
+            totalHpp += unitHpp * (Number(it.qty) || 0);
+          });
+        });
+
+        return {
+          omzet,
+          totalHpp,
+          profit: omzet - totalHpp
+        };
+      };
+
       const updateHeaderStatus = () => {
+        if (!state.session) return;
         const timeStr = formatTime(state.session.openedAt);
         document.getElementById('storeOpenTime').textContent = `sejak ${timeStr}`;
         document.getElementById('sessionOpenDisplay').textContent = timeStr;
 
-        const omzet = state.session.transactions.reduce((sum, tx) => sum + tx.total, 0);
-        document.getElementById('sessionOmzet').textContent = formatRupiah(omzet);
+        const fin = getSessionFinancials(state.session);
+        document.getElementById('sessionOmzet').textContent = formatRupiah(fin.omzet);
+        document.getElementById('sessionProfit').textContent = formatRupiah(fin.profit);
         document.getElementById('sessionTxCount').textContent = state.session.transactions.length;
       };
 
@@ -792,11 +1289,12 @@
           const qtyBadge = inCart
             ? `<span class="absolute top-2.5 right-2.5 min-w-[24px] h-6 px-1.5 rounded-lg bg-amber-500 text-white text-xs font-extrabold flex items-center justify-center shadow-sm">${inCart.qty}</span>`
             : '';
+          const { profit } = calcProfitInfo(item.price, item.hpp);
 
           return `
             <button type="button" data-add-menu="${item.id}" class="menu-card relative group text-left bg-white dark:bg-charcoal-900 border ${
               inCart ? 'border-amber-400 dark:border-amber-500/70' : 'border-gray-200 dark:border-gray-800'
-            } rounded-2xl p-3.5 shadow-sm hover:shadow-md hover:border-amber-500 transition-all duration-200 active:scale-[0.97] flex flex-col justify-between min-h-[126px]">
+            } rounded-2xl p-3.5 shadow-sm hover:shadow-md hover:border-amber-500 transition-all duration-200 active:scale-[0.97] flex flex-col justify-between min-h-[138px]">
               ${qtyBadge}
               <div>
                 <div class="w-10 h-10 rounded-xl ${getCategoryBadgeClass(item.category)} flex items-center justify-center mb-2.5">
@@ -805,7 +1303,10 @@
                 <p class="text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500">${item.category}</p>
                 <h3 class="text-sm sm:text-[15px] font-extrabold text-charcoal-800 dark:text-white leading-snug mt-0.5 line-clamp-2">${item.name}</h3>
               </div>
-              <p class="text-sm sm:text-base font-extrabold text-amber-600 dark:text-amber-400 mt-2.5">${formatRupiah(item.price)}</p>
+              <div class="mt-2.5">
+                <p class="text-sm sm:text-base font-extrabold text-amber-600 dark:text-amber-400">${formatRupiah(item.price)}</p>
+                <p class="text-[11px] font-semibold text-gray-400 dark:text-gray-500 mt-0.5">Laba ${formatRupiah(profit)}</p>
+              </div>
             </button>
           `;
         }).join('');
@@ -827,7 +1328,7 @@
         const headerHTML = `
           <div class="px-4 py-3.5 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between shrink-0">
             <div class="flex items-center gap-2">
-              <h2 class="text-base font-extrabold">Pesanan</h2>
+              <h3 class="text-base font-extrabold">Pesanan</h3>
               <span class="px-2 py-0.5 rounded-lg bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300 text-xs font-extrabold">${count} item</span>
             </div>
             <div class="flex items-center gap-1">
@@ -850,19 +1351,22 @@
           : `
             <div class="flex-1 overflow-y-auto p-3 space-y-2.5">
               ${state.cart.map((item) => `
-                <div class="bg-gray-50 dark:bg-charcoal-800/70 border border-gray-100 dark:border-gray-800 rounded-2xl p-3 flex items-center justify-between gap-2">
-                  <div class="min-w-0 flex-1">
-                    <h4 class="text-sm font-bold truncate">${item.name}</h4>
-                    <p class="text-xs font-semibold text-amber-600 dark:text-amber-400">${formatRupiah(item.price)} &times; ${item.qty} = <span class="font-extrabold">${formatRupiah(item.price * item.qty)}</span></p>
+                <div class="bg-gray-50 dark:bg-charcoal-800/70 border border-gray-100 dark:border-gray-800 rounded-2xl p-3 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="min-w-0 flex-1">
+                      <h4 class="text-sm font-bold truncate">${item.name}</h4>
+                      <p class="text-xs font-semibold text-amber-600 dark:text-amber-400">${formatRupiah(item.price)} &times; ${item.qty} = <span class="font-extrabold">${formatRupiah(item.price * item.qty)}</span></p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" data-cart-action="dec" data-id="${item.id}" aria-label="Kurangi jumlah" class="w-9 h-9 rounded-xl bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-gray-700 font-extrabold text-base flex items-center justify-center hover:border-amber-500 active:scale-95 transition-all">-</button>
+                      <span class="w-6 text-center text-sm font-extrabold">${item.qty}</span>
+                      <button type="button" data-cart-action="inc" data-id="${item.id}" aria-label="Tambah jumlah" class="w-9 h-9 rounded-xl bg-amber-500 text-white font-extrabold text-base flex items-center justify-center hover:bg-amber-600 active:scale-95 transition-all">+</button>
+                      <button type="button" data-cart-action="remove" data-id="${item.id}" aria-label="Hapus item" class="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-500 flex items-center justify-center hover:bg-rose-100 active:scale-95 transition-all">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                      </button>
+                    </div>
                   </div>
-                  <div class="flex items-center gap-1.5 shrink-0">
-                    <button type="button" data-cart-action="dec" data-id="${item.id}" aria-label="Kurangi jumlah" class="w-9 h-9 rounded-xl bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-gray-700 font-extrabold text-base flex items-center justify-center hover:border-amber-500 active:scale-95 transition-all">-</button>
-                    <span class="w-6 text-center text-sm font-extrabold">${item.qty}</span>
-                    <button type="button" data-cart-action="inc" data-id="${item.id}" aria-label="Tambah jumlah" class="w-9 h-9 rounded-xl bg-amber-500 text-white font-extrabold text-base flex items-center justify-center hover:bg-amber-600 active:scale-95 transition-all">+</button>
-                    <button type="button" data-cart-action="remove" data-id="${item.id}" aria-label="Hapus item" class="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-500 flex items-center justify-center hover:bg-rose-100 active:scale-95 transition-all">
-                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-                    </button>
-                  </div>
+                  <input type="text" data-note-id="${item.id}" value="${item.note || ''}" placeholder="Catatan (cth: pedas, tanpa bawang)" class="cart-note-input w-full px-3 py-1.5 rounded-xl bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-gray-700 focus:border-amber-500 text-xs outline-none" />
                 </div>
               `).join('')}
             </div>
@@ -896,47 +1400,187 @@
             if (action === 'checkout') openPaymentModal();
           });
         });
+
+        container.querySelectorAll('.cart-note-input').forEach((input) => {
+          input.addEventListener('input', (e) => {
+            const id = e.target.dataset.noteId;
+            const target = state.cart.find((c) => c.id === id);
+            if (target) {
+              target.note = e.target.value;
+              saveLS(STORAGE_KEYS.CART, state.cart);
+            }
+          });
+        });
       };
 
       const renderCart = () => {
         const desktop = document.getElementById('cartPanelDesktop');
         const mobile = document.getElementById('cartPanelMobile');
-        desktop.innerHTML = buildCartHTML(false);
-        mobile.innerHTML = buildCartHTML(true);
-        bindCartEvents(desktop);
-        bindCartEvents(mobile);
-
-        // Bar Melayang Mobile
-        const mobileBar = document.getElementById('mobileCartBar');
-        const count = getCartCount();
-        document.getElementById('mobileCartCount').textContent = count;
-        document.getElementById('mobileCartTotal').textContent = formatRupiah(getCartTotal());
-        if (state.activeTab === 'kasir' && count > 0) {
-          mobileBar.classList.remove('hidden');
-        } else {
-          mobileBar.classList.add('hidden');
+        if (desktop) {
+          desktop.innerHTML = buildCartHTML(false);
+          bindCartEvents(desktop);
         }
+        if (mobile) {
+          mobile.innerHTML = buildCartHTML(true);
+          bindCartEvents(mobile);
+        }
+
+        const count = getCartCount();
+        const total = getCartTotal();
+        const bar = document.getElementById('mobileCartBar');
+        if (bar) {
+          if (state.activeTab === 'kasir' && count > 0 && state.session && state.session.isOpen) {
+            bar.classList.remove('hidden');
+          } else {
+            bar.classList.add('hidden');
+          }
+        }
+        const countEl = document.getElementById('mobileCartCount');
+        const totalEl = document.getElementById('mobileCartTotal');
+        if (countEl) countEl.textContent = count;
+        if (totalEl) totalEl.textContent = formatRupiah(total);
+      };
+
+      const loadSelectedMenuIntoHppCalc = (menuId) => {
+        const menu = state.menus.find((m) => m.id === menuId) || state.menus[0];
+        if (!menu) return;
+        state.selectedHppMenuId = menu.id;
+        state.hppCalc.ingredients = Array.isArray(menu.ingredients) && menu.ingredients.length > 0
+          ? menu.ingredients.map((i) => ({ ...i }))
+          : [{ id: generateId('ing'), name: 'Bahan Utama', cost: Number(menu.hpp) || 0 }];
+        state.hppCalc.sellingPrice = Number(menu.price) || 0;
+        saveLS(STORAGE_KEYS.HPP_CALC, state.hppCalc);
+        renderHppCalculator();
+      };
+
+      const renderHppCalculator = () => {
+        if (!state.hppCalc) return;
+        const selectEl = document.getElementById('calcMenuSelect');
+        if (selectEl) {
+          if (!state.selectedHppMenuId || !state.menus.some((m) => m.id === state.selectedHppMenuId)) {
+            state.selectedHppMenuId = state.menus[0] ? state.menus[0].id : null;
+          }
+          selectEl.innerHTML = state.menus.map((m) => `
+            <option value="${m.id}" ${m.id === state.selectedHppMenuId ? 'selected' : ''}>${m.name} (${m.category})</option>
+          `).join('');
+        }
+        const container = document.getElementById('ingredientRowsContainer');
+        container.innerHTML = state.hppCalc.ingredients.map((ing) => `
+          <div class="flex items-center gap-2">
+            <input type="text" data-ing-name="${ing.id}" value="${ing.name}" placeholder="Nama bahan" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-gray-100 dark:bg-charcoal-800 border border-gray-200 dark:border-gray-700 focus:border-amber-500 text-xs sm:text-sm font-semibold outline-none" />
+            <input type="number" inputmode="numeric" min="0" step="100" data-ing-cost="${ing.id}" value="${ing.cost}" placeholder="Biaya" class="w-28 sm:w-32 px-3 py-2 rounded-xl bg-gray-100 dark:bg-charcoal-800 border border-gray-200 dark:border-gray-700 focus:border-amber-500 text-xs sm:text-sm font-bold outline-none" />
+            <button type="button" data-ing-remove="${ing.id}" aria-label="Hapus bahan" class="p-2 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-500 hover:bg-rose-100 transition-colors shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        `).join('');
+
+        container.querySelectorAll('[data-ing-name]').forEach((inp) => {
+          inp.addEventListener('input', (e) => {
+            const row = state.hppCalc.ingredients.find((x) => x.id === e.target.dataset.ingName);
+            if (row) {
+              row.name = e.target.value;
+              saveLS(STORAGE_KEYS.HPP_CALC, state.hppCalc);
+            }
+          });
+        });
+
+        container.querySelectorAll('[data-ing-cost]').forEach((inp) => {
+          inp.addEventListener('input', (e) => {
+            const row = state.hppCalc.ingredients.find((x) => x.id === e.target.dataset.ingCost);
+            if (row) {
+              row.cost = Number(e.target.value) || 0;
+              saveLS(STORAGE_KEYS.HPP_CALC, state.hppCalc);
+              updateHppSummaryNumbers();
+            }
+          });
+        });
+
+        container.querySelectorAll('[data-ing-remove]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (state.hppCalc.ingredients.length <= 1) {
+              showToast('Minimal harus ada 1 baris bahan', 'error');
+              return;
+            }
+            state.hppCalc.ingredients = state.hppCalc.ingredients.filter((x) => x.id !== btn.dataset.ingRemove);
+            saveLS(STORAGE_KEYS.HPP_CALC, state.hppCalc);
+            renderHppCalculator();
+          });
+        });
+
+        document.getElementById('calcSellingPriceInput').value = state.hppCalc.sellingPrice;
+        document.getElementById('calcTargetMarginInput').value = state.hppCalc.targetMargin;
+        document.getElementById('calcDailyPortionsInput').value = state.hppCalc.dailyPortions;
+        updateHppSummaryNumbers();
+      };
+
+      const updateHppSummaryNumbers = () => {
+        if (!state.hppCalc) return;
+        const totalHpp = state.hppCalc.ingredients.reduce((sum, ing) => sum + (Number(ing.cost) || 0), 0);
+        const sellingPrice = Number(state.hppCalc.sellingPrice) || 0;
+        const targetMargin = Math.min(Math.max(Number(state.hppCalc.targetMargin) || 0, 0), 90);
+        const dailyPortions = Math.max(Number(state.hppCalc.dailyPortions) || 0, 0);
+
+        const profitPerPortion = sellingPrice - totalHpp;
+        const { margin } = calcProfitInfo(sellingPrice, totalHpp);
+        const recommendedPrice = targetMargin < 100 ? Math.ceil((totalHpp / (1 - targetMargin / 100)) / 500) * 500 : totalHpp;
+
+        const dailyOmzet = sellingPrice * dailyPortions;
+        const dailyProfit = profitPerPortion * dailyPortions;
+        const monthlyProfit = dailyProfit * 30;
+
+        document.getElementById('calcTotalHpp').textContent = formatRupiah(totalHpp);
+        document.getElementById('calcProfitPerPortion').textContent = formatRupiah(profitPerPortion);
+        document.getElementById('calcActualMargin').textContent = `${margin}%`;
+        document.getElementById('calcRecommendedPrice').textContent = formatRupiah(recommendedPrice);
+        document.getElementById('calcDailyOmzet').textContent = formatRupiah(dailyOmzet);
+        document.getElementById('calcDailyProfit').textContent = formatRupiah(dailyProfit);
+        document.getElementById('calcMonthlyProfit').textContent = formatRupiah(monthlyProfit);
+      };
+
+      const renderHppMenuTable = () => {
+        const tbody = document.getElementById('hppMenuTableBody');
+        tbody.innerHTML = state.menus.map((m) => {
+          const hpp = Number(m.hpp) || 0;
+          const { profit, margin } = calcProfitInfo(m.price, hpp);
+          return `
+            <tr class="hover:bg-gray-50 dark:hover:bg-charcoal-800/40 transition-colors">
+              <td class="px-4 py-3 font-bold">${m.name}</td>
+              <td class="px-4 py-3 font-semibold">${formatRupiah(m.price)}</td>
+              <td class="px-4 py-3 text-gray-600 dark:text-gray-300">${formatRupiah(hpp)}</td>
+              <td class="px-4 py-3 font-extrabold ${profit >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}">${formatRupiah(profit)}</td>
+              <td class="px-4 py-3 text-right font-bold text-amber-600 dark:text-amber-400">${margin}%</td>
+            </tr>
+          `;
+        }).join('');
       };
 
       const renderMenuManagementTable = () => {
         const tbody = document.getElementById('menuManageTableBody');
-        tbody.innerHTML = state.menus.map((item) => `
-          <tr class="hover:bg-gray-50 dark:hover:bg-charcoal-800/40 transition-colors">
-            <td class="px-4 py-3.5 font-bold">${item.name}</td>
-            <td class="px-4 py-3.5">
-              <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold ${getCategoryBadgeClass(item.category)}">${item.category}</span>
-            </td>
-            <td class="px-4 py-3.5 font-extrabold text-amber-600 dark:text-amber-400">${formatRupiah(item.price)}</td>
-            <td class="px-4 py-3.5 text-right whitespace-nowrap">
-              <button type="button" data-edit-menu="${item.id}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-charcoal-800 hover:bg-amber-100 dark:hover:bg-amber-500/20 text-xs font-bold mr-1.5 transition-colors">
-                Edit
-              </button>
-              <button type="button" data-delete-menu="${item.id}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 text-rose-600 dark:text-rose-400 text-xs font-bold transition-colors">
-                Hapus
-              </button>
-            </td>
-          </tr>
-        `).join('');
+        tbody.innerHTML = state.menus.map((item) => {
+          const { profit, margin } = calcProfitInfo(item.price, item.hpp);
+          return `
+            <tr class="hover:bg-gray-50 dark:hover:bg-charcoal-800/40 transition-colors">
+              <td class="px-4 py-3.5 font-bold">${item.name}</td>
+              <td class="px-4 py-3.5">
+                <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold ${getCategoryBadgeClass(item.category)}">${item.category}</span>
+              </td>
+              <td class="px-4 py-3.5 font-extrabold text-amber-600 dark:text-amber-400">${formatRupiah(item.price)}</td>
+              <td class="px-4 py-3.5 text-xs">
+                <span class="text-gray-500 dark:text-gray-400">HPP ${formatRupiah(item.hpp || 0)}</span>
+                <span class="block font-bold text-emerald-600 dark:text-emerald-400">Laba ${formatRupiah(profit)} (${margin}%)</span>
+              </td>
+              <td class="px-4 py-3.5 text-right whitespace-nowrap">
+                <button type="button" data-edit-menu="${item.id}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-charcoal-800 hover:bg-amber-100 dark:hover:bg-amber-500/20 text-xs font-bold mr-1.5 transition-colors">
+                  Edit
+                </button>
+                <button type="button" data-delete-menu="${item.id}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 text-rose-600 dark:text-rose-400 text-xs font-bold transition-colors">
+                  Hapus
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
 
         tbody.querySelectorAll('[data-edit-menu]').forEach((btn) => {
           btn.addEventListener('click', () => openMenuFormModal(btn.dataset.editMenu));
@@ -946,21 +1590,80 @@
         });
       };
 
+      const renderQrisSettings = () => {
+        document.getElementById('qrisMerchantLabelInput').value = state.qris.label || '';
+        const box = document.getElementById('qrisPreviewBox');
+
+        if (state.qris.imageDataUrl) {
+          box.innerHTML = `
+            <img src="${state.qris.imageDataUrl}" alt="Gambar QRIS Toko" class="w-44 h-44 object-contain mx-auto rounded-xl bg-white p-2 shadow-sm" />
+            <p class="text-xs font-bold text-charcoal-800 dark:text-white mt-2.5">${state.qris.label || 'QRIS Toko'}</p>
+            <p class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">QRIS aktif tersimpan di perangkat</p>
+          `;
+        } else {
+          box.innerHTML = `
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-gray-200 dark:bg-charcoal-700 text-gray-400 flex items-center justify-center mb-2">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/></svg>
+            </div>
+            <p class="text-xs font-bold text-gray-600 dark:text-gray-300">Belum ada gambar QRIS diunggah</p>
+            <p class="text-[11px] text-gray-400 mt-0.5">Pilih gambar QRIS dari galeri/perangkat kamu.</p>
+          `;
+        }
+      };
+
+      const renderBankSettings = () => {
+        const container = document.getElementById('bankListContainer');
+        if (state.banks.length === 0) {
+          container.innerHTML = `
+            <div class="bg-gray-50 dark:bg-charcoal-800/60 rounded-2xl p-6 text-center">
+              <p class="text-sm font-bold text-gray-600 dark:text-gray-300">Belum ada rekening bank</p>
+              <p class="text-xs text-gray-400 mt-1">Klik "Tambah Bank" untuk menambahkan rekening tujuan transfer.</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = state.banks.map((b) => `
+          <div class="bg-gray-50 dark:bg-charcoal-800/70 border border-gray-200 dark:border-gray-700 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">${b.bankName}</p>
+              <p class="text-sm sm:text-base font-extrabold text-charcoal-800 dark:text-white mt-0.5 select-all">${b.accountNumber}</p>
+              <p class="text-xs text-gray-500 dark:text-gray-400 truncate">a.n. ${b.accountHolder}</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-edit-bank="${b.id}" class="px-3 py-1.5 rounded-lg bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-gray-700 hover:border-amber-500 text-xs font-bold transition-colors">Edit</button>
+              <button type="button" data-delete-bank="${b.id}" class="px-3 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-100 text-xs font-bold transition-colors">Hapus</button>
+            </div>
+          </div>
+        `).join('');
+
+        container.querySelectorAll('[data-edit-bank]').forEach((btn) => {
+          btn.addEventListener('click', () => openBankFormModal(btn.dataset.editBank));
+        });
+        container.querySelectorAll('[data-delete-bank]').forEach((btn) => {
+          btn.addEventListener('click', () => deleteBankAccount(btn.dataset.deleteBank));
+        });
+      };
+
       const calculateRecapData = (sessionObj) => {
-        const txs = sessionObj.transactions || [];
+        const txs = (sessionObj && sessionObj.transactions) || [];
         let totalOmzet = 0;
+        let totalHpp = 0;
         let totalCash = 0;
         let totalQRIS = 0;
         let totalTransfer = 0;
         const itemStats = {};
 
         txs.forEach((tx) => {
-          totalOmzet += tx.total;
+          totalOmzet += Number(tx.total) || 0;
           if (tx.method === 'Cash') totalCash += tx.total;
           if (tx.method === 'QRIS') totalQRIS += tx.total;
           if (tx.method === 'Transfer') totalTransfer += tx.total;
 
-          tx.items.forEach((it) => {
+          (tx.items || []).forEach((it) => {
+            const unitHpp = typeof it.hpp === 'number' ? it.hpp : getMenuHpp(it.id);
+            totalHpp += unitHpp * (Number(it.qty) || 0);
+
             if (!itemStats[it.name]) {
               itemStats[it.name] = { name: it.name, qty: 0, revenue: 0 };
             }
@@ -976,6 +1679,8 @@
           openedAt: sessionObj.openedAt,
           closedAt: sessionObj.closedAt || new Date().toISOString(),
           totalOmzet,
+          totalHpp,
+          totalProfit: totalOmzet - totalHpp,
           totalTx: txs.length,
           totalCash,
           totalQRIS,
@@ -985,6 +1690,9 @@
       };
 
       const buildRecapDetailHTML = (recap) => {
+        const profit = typeof recap.totalProfit === 'number' ? recap.totalProfit : (recap.totalOmzet - (recap.totalHpp || 0));
+        const hpp = Number(recap.totalHpp) || 0;
+
         const topHTML = recap.topItems.length === 0
           ? `<p class="text-xs text-gray-400 text-center py-4">Belum ada menu terjual pada sesi ini.</p>`
           : recap.topItems.map((it, idx) => `
@@ -1002,6 +1710,17 @@
             <p class="text-xs font-bold text-amber-700 dark:text-amber-300 uppercase tracking-wider">Total Omzet</p>
             <p class="text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400 mt-1">${formatRupiah(recap.totalOmzet)}</p>
             <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 mt-1">${recap.totalTx} Transaksi &bull; Buka ${formatTime(recap.openedAt)} - Tutup ${formatTime(recap.closedAt)}</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div class="bg-gray-50 dark:bg-charcoal-800 rounded-xl p-3 text-center">
+              <p class="text-[11px] font-bold text-gray-500 dark:text-gray-400">Total HPP / Modal</p>
+              <p class="text-xs sm:text-sm font-extrabold mt-0.5">${formatRupiah(hpp)}</p>
+            </div>
+            <div class="bg-emerald-50 dark:bg-emerald-500/10 rounded-xl p-3 text-center">
+              <p class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300">Estimasi Laba Bersih</p>
+              <p class="text-xs sm:text-sm font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">${formatRupiah(profit)}</p>
+            </div>
           </div>
 
           <div class="grid grid-cols-3 gap-2">
@@ -1039,28 +1758,32 @@
         }
         empty.classList.add('hidden');
 
-        list.innerHTML = state.recapHistory.map((recap, idx) => `
-          <div class="bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3">
-            <div>
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <p class="text-xs font-bold text-gray-500 dark:text-gray-400">${formatDateFull(recap.closedAt)}</p>
-                  <p class="text-[11px] text-gray-400">Sesi ${formatTime(recap.openedAt)} - ${formatTime(recap.closedAt)}</p>
+        list.innerHTML = state.recapHistory.map((recap, idx) => {
+          const profit = typeof recap.totalProfit === 'number' ? recap.totalProfit : (recap.totalOmzet - (recap.totalHpp || 0));
+          return `
+            <div class="bg-white dark:bg-charcoal-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-bold text-gray-500 dark:text-gray-400">${formatDateFull(recap.closedAt)}</p>
+                    <p class="text-[11px] text-gray-400">Sesi ${formatTime(recap.openedAt)} - ${formatTime(recap.closedAt)}</p>
+                  </div>
+                  <span class="px-2 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">${recap.totalTx} Tx</span>
                 </div>
-                <span class="px-2 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">${recap.totalTx} Tx</span>
+                <p class="text-xl font-extrabold text-amber-600 dark:text-amber-400 mt-3">${formatRupiah(recap.totalOmzet)}</p>
+                <p class="text-xs font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">Est. Laba: ${formatRupiah(profit)}</p>
+                <div class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-semibold text-gray-500 dark:text-gray-400 mt-2">
+                  <span>Cash: ${formatRupiah(recap.totalCash)}</span>
+                  <span>QRIS: ${formatRupiah(recap.totalQRIS)}</span>
+                  <span>Transfer: ${formatRupiah(recap.totalTransfer)}</span>
+                </div>
               </div>
-              <p class="text-xl font-extrabold text-amber-600 dark:text-amber-400 mt-3">${formatRupiah(recap.totalOmzet)}</p>
-              <div class="flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-semibold text-gray-500 dark:text-gray-400 mt-2">
-                <span>Cash: ${formatRupiah(recap.totalCash)}</span>
-                <span>QRIS: ${formatRupiah(recap.totalQRIS)}</span>
-                <span>Transfer: ${formatRupiah(recap.totalTransfer)}</span>
-              </div>
+              <button type="button" data-open-recap-idx="${idx}" class="w-full py-2.5 rounded-xl bg-gray-100 dark:bg-charcoal-800 hover:bg-amber-500 hover:text-white text-xs font-bold transition-colors">
+                Lihat Detail &amp; Menu Terlaris
+              </button>
             </div>
-            <button type="button" data-open-recap-idx="${idx}" class="w-full py-2.5 rounded-xl bg-gray-100 dark:bg-charcoal-800 hover:bg-amber-500 hover:text-white text-xs font-bold transition-colors">
-              Lihat Detail &amp; Menu Terlaris
-            </button>
-          </div>
-        `).join('');
+          `;
+        }).join('');
 
         list.querySelectorAll('[data-open-recap-idx]').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -1071,7 +1794,7 @@
       };
 
       // =========================================================================
-      // 6. AKSI KERANJANG & PEMBAYARAN
+      // 6. AKSI KERANJANG, PEMBAYARAN & CETAK STRUK
       // =========================================================================
       const addToCart = (menuId) => {
         const menu = state.menus.find((m) => m.id === menuId);
@@ -1080,7 +1803,14 @@
         if (existing) {
           existing.qty += 1;
         } else {
-          state.cart.push({ id: menu.id, name: menu.name, price: menu.price, qty: 1 });
+          state.cart.push({
+            id: menu.id,
+            name: menu.name,
+            price: menu.price,
+            hpp: Number(menu.hpp) || 0,
+            qty: 1,
+            note: ''
+          });
         }
         saveLS(STORAGE_KEYS.CART, state.cart);
         renderCart();
@@ -1122,12 +1852,68 @@
         }
       };
 
+      const renderPaymentChannelInfo = () => {
+        const qrisBox = document.getElementById('qrisPaymentSection');
+        const transferBox = document.getElementById('transferPaymentSection');
+
+        if (state.qris.imageDataUrl) {
+          qrisBox.innerHTML = `
+            <p class="text-xs font-extrabold text-charcoal-800 dark:text-white">${state.qris.label || 'QRIS Toko Bakso'}</p>
+            <img src="${state.qris.imageDataUrl}" alt="QRIS Pembayaran" class="w-44 h-44 object-contain mx-auto rounded-xl bg-white p-2 shadow-sm" />
+            <p class="text-[11px] text-gray-500 dark:text-gray-400">Pastikan pembayaran QRIS telah diterima sebelum konfirmasi.</p>
+          `;
+        } else {
+          qrisBox.innerHTML = `
+            <p class="text-xs font-bold text-gray-700 dark:text-gray-300">${state.qris.label || 'QRIS Toko Bakso'}</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Gambar QRIS belum diunggah. Kamu bisa mengunggahnya di tab Pengaturan.</p>
+          `;
+        }
+
+        if (state.banks.length === 0) {
+          transferBox.innerHTML = `<p class="text-xs text-gray-500 dark:text-gray-400 text-center py-2">Belum ada rekening bank terdaftar. Tambahkan di tab Pengaturan.</p>`;
+        } else {
+          if (!state.selectedBankId || !state.banks.some((b) => b.id === state.selectedBankId)) {
+            state.selectedBankId = state.banks[0].id;
+          }
+          transferBox.innerHTML = `
+            <p class="text-[11px] font-bold uppercase text-gray-500 dark:text-gray-400">Pilih Rekening Tujuan Transfer</p>
+            <div class="space-y-2">
+              ${state.banks.map((b) => {
+                const active = b.id === state.selectedBankId;
+                return `
+                  <button type="button" data-select-bank="${b.id}" class="w-full text-left p-2.5 rounded-xl border ${
+                    active
+                      ? 'border-amber-500 bg-amber-50 dark:bg-amber-500/15'
+                      : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-charcoal-900'
+                  } transition-colors">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-extrabold text-amber-600 dark:text-amber-400">${b.bankName}</span>
+                      ${active ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500 text-white">Dipilih</span>' : ''}
+                    </div>
+                    <p class="text-sm font-extrabold mt-0.5">${b.accountNumber}</p>
+                    <p class="text-[11px] text-gray-500 dark:text-gray-400">a.n. ${b.accountHolder}</p>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+
+          transferBox.querySelectorAll('[data-select-bank]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.selectedBankId = btn.dataset.selectBank;
+              renderPaymentChannelInfo();
+            });
+          });
+        }
+      };
+
       const openPaymentModal = () => {
         if (state.cart.length === 0) return;
         toggleMobileDrawer(false);
         const total = getCartTotal();
         document.getElementById('payModalTotal').textContent = formatRupiah(total);
         document.getElementById('cashReceivedInput').value = total;
+        renderPaymentChannelInfo();
         setPaymentMethod('Cash');
         updateCashChange();
         openModal('paymentModal');
@@ -1143,14 +1929,19 @@
         });
 
         const cashSection = document.getElementById('cashInputSection');
-        const nonCashSection = document.getElementById('nonCashInfoSection');
+        const qrisSection = document.getElementById('qrisPaymentSection');
+        const transferSection = document.getElementById('transferPaymentSection');
+
+        cashSection.classList.add('hidden');
+        qrisSection.classList.add('hidden');
+        transferSection.classList.add('hidden');
+
         if (method === 'Cash') {
           cashSection.classList.remove('hidden');
-          nonCashSection.classList.add('hidden');
-        } else {
-          cashSection.classList.add('hidden');
-          nonCashSection.classList.remove('hidden');
-          document.getElementById('nonCashInfoText').textContent = `Transaksi akan ditandai otomatis sebagai pembayaran ${method}.`;
+        } else if (method === 'QRIS') {
+          qrisSection.classList.remove('hidden');
+        } else if (method === 'Transfer') {
+          transferSection.classList.remove('hidden');
         }
       };
 
@@ -1174,6 +1965,7 @@
         const total = getCartTotal();
         let paid = total;
         let change = 0;
+        let channelDetail = '';
 
         if (state.paymentMethod === 'Cash') {
           paid = Number(document.getElementById('cashReceivedInput').value) || 0;
@@ -1183,6 +1975,11 @@
             return;
           }
           change = paid - total;
+        } else if (state.paymentMethod === 'QRIS') {
+          channelDetail = state.qris.label || 'QRIS Toko Bakso';
+        } else if (state.paymentMethod === 'Transfer') {
+          const bank = state.banks.find((b) => b.id === state.selectedBankId) || state.banks[0];
+          channelDetail = bank ? `${bank.bankName} ${bank.accountNumber} (a.n. ${bank.accountHolder})` : 'Transfer Bank';
         }
 
         const tx = {
@@ -1191,6 +1988,7 @@
           items: state.cart.map((c) => ({ ...c })),
           total,
           method: state.paymentMethod,
+          channelDetail,
           paid,
           change
         };
@@ -1205,15 +2003,27 @@
       };
 
       const showReceipt = (tx) => {
+        state.lastReceiptTx = tx;
         document.getElementById('receiptMeta').textContent = `${formatDateFull(tx.timestamp)} • ${formatTime(tx.timestamp)}`;
         document.getElementById('receiptItemsList').innerHTML = tx.items.map((it) => `
           <div class="flex justify-between gap-2">
-            <span class="truncate">${it.name} <span class="text-gray-400">x${it.qty}</span></span>
+            <div class="min-w-0">
+              <p class="truncate font-semibold">${it.name} <span class="text-gray-400">x${it.qty}</span></p>
+              ${it.note ? `<p class="text-[11px] text-amber-600 dark:text-amber-400 truncate">Catatan: ${it.note}</p>` : ''}
+            </div>
             <span class="font-bold shrink-0">${formatRupiah(it.price * it.qty)}</span>
           </div>
         `).join('');
         document.getElementById('receiptTotal').textContent = formatRupiah(tx.total);
         document.getElementById('receiptMethod').textContent = tx.method;
+
+        const channelRow = document.getElementById('receiptChannelRow');
+        if (tx.method !== 'Cash' && tx.channelDetail) {
+          channelRow.classList.remove('hidden');
+          document.getElementById('receiptChannelDetail').textContent = tx.channelDetail;
+        } else {
+          channelRow.classList.add('hidden');
+        }
 
         const cashRow = document.getElementById('receiptCashRow');
         const changeRow = document.getElementById('receiptChangeRow');
@@ -1229,14 +2039,89 @@
         openModal('receiptModal');
       };
 
+      const printReceiptTx = (tx) => {
+        if (!tx) return;
+        const printArea = document.getElementById('printArea');
+        const itemsRows = tx.items.map((it) => `
+          <div style="display:flex;justify-content:space-between;gap:6px;margin-bottom:3px;">
+            <span>${it.name} x${it.qty}${it.note ? ` (${it.note})` : ''}</span>
+            <span style="white-space:nowrap;font-weight:700;">${formatRupiah(it.price * it.qty)}</span>
+          </div>
+        `).join('');
+
+        printArea.innerHTML = `
+          <div style="text-align:center;border-bottom:1px dashed #000;padding-bottom:6px;margin-bottom:6px;">
+            <div style="font-weight:800;font-size:14px;">TOKO BAKSO (BaksoPOS)</div>
+            <div>${formatDateFull(tx.timestamp)} ${formatTime(tx.timestamp)}</div>
+          </div>
+          <div style="border-bottom:1px dashed #000;padding-bottom:6px;margin-bottom:6px;">
+            ${itemsRows}
+          </div>
+          <div style="display:flex;justify-content:space-between;font-weight:800;font-size:12px;margin-bottom:3px;">
+            <span>TOTAL</span>
+            <span>${formatRupiah(tx.total)}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span>Bayar</span>
+            <span>${tx.method}</span>
+          </div>
+          ${tx.method !== 'Cash' && tx.channelDetail ? `<div style="margin-top:2px;font-size:10px;">${tx.channelDetail}</div>` : ''}
+          ${tx.method === 'Cash' ? `
+            <div style="display:flex;justify-content:space-between;"><span>Diterima</span><span>${formatRupiah(tx.paid)}</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>Kembali</span><span>${formatRupiah(tx.change)}</span></div>
+          ` : ''}
+          <div style="text-align:center;border-top:1px dashed #000;margin-top:8px;padding-top:6px;font-size:10px;">
+            Terima kasih atas kunjungan Anda
+          </div>
+        `;
+        window.print();
+      };
+
+      const printRecapSummary = (recap) => {
+        if (!recap) return;
+        const printArea = document.getElementById('printArea');
+        const profit = typeof recap.totalProfit === 'number' ? recap.totalProfit : (recap.totalOmzet - (recap.totalHpp || 0));
+        const topRows = (recap.topItems || []).map((it) => `
+          <div style="display:flex;justify-content:space-between;margin-bottom:2px;">
+            <span>${it.name}</span>
+            <span>${it.qty} porsi</span>
+          </div>
+        `).join('') || '<div>Tidak ada penjualan</div>';
+
+        printArea.innerHTML = `
+          <div style="text-align:center;border-bottom:1px dashed #000;padding-bottom:6px;margin-bottom:6px;">
+            <div style="font-weight:800;font-size:13px;">RECAP HARIAN TOKO BAKSO</div>
+            <div>${formatDateFull(recap.closedAt)}</div>
+            <div>Sesi ${formatTime(recap.openedAt)} - ${formatTime(recap.closedAt)}</div>
+          </div>
+          <div style="margin-bottom:6px;border-bottom:1px dashed #000;padding-bottom:6px;">
+            <div style="display:flex;justify-content:space-between;font-weight:700;"><span>Total Omzet</span><span>${formatRupiah(recap.totalOmzet)}</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>Total HPP</span><span>${formatRupiah(recap.totalHpp || 0)}</span></div>
+            <div style="display:flex;justify-content:space-between;font-weight:700;"><span>Est. Laba</span><span>${formatRupiah(profit)}</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>Transaksi</span><span>${recap.totalTx}</span></div>
+          </div>
+          <div style="margin-bottom:6px;border-bottom:1px dashed #000;padding-bottom:6px;">
+            <div style="display:flex;justify-content:space-between;"><span>Cash</span><span>${formatRupiah(recap.totalCash)}</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>QRIS</span><span>${formatRupiah(recap.totalQRIS)}</span></div>
+            <div style="display:flex;justify-content:space-between;"><span>Transfer</span><span>${formatRupiah(recap.totalTransfer)}</span></div>
+          </div>
+          <div>
+            <div style="font-weight:700;margin-bottom:3px;">Menu Terlaris:</div>
+            ${topRows}
+          </div>
+        `;
+        window.print();
+      };
+
       // =========================================================================
       // 7. TUTUP TOKO & RECAP HARIAN
       // =========================================================================
       const showRecapModal = (recap, title = 'Recap Harian', isJustClosed = false) => {
+        state.lastDisplayedRecap = recap;
         document.getElementById('recapModalTitle').textContent = title;
         document.getElementById('recapModalDate').textContent = formatDateFull(recap.closedAt);
         document.getElementById('recapModalBody').innerHTML = buildRecapDetailHTML(recap);
-        document.getElementById('recapModalActionBtn').textContent = isJustClosed ? 'Mulai Sesi Baru' : 'Tutup';
+        document.getElementById('recapModalActionBtn').textContent = isJustClosed ? 'Kunci Gerbang' : 'Tutup';
         openModal('recapModal');
       };
 
@@ -1248,25 +2133,38 @@
         state.recapHistory.unshift(recap);
         saveLS(STORAGE_KEYS.RECAP_HISTORY, state.recapHistory);
 
-        // Otomatis mulai sesi baru agar aplikasi siap digunakan kembali
-        startNewSession();
+        // Siapkan sesi tertutup baru dan kembalikan ke gerbang kode akses BAKSO-NO-1
+        startNewSession(false);
         clearCart();
         updateHeaderStatus();
         renderRecapHistory();
         closeModal('closeStoreConfirmModal');
+        syncGateVisibility();
         showRecapModal(recap, 'Toko Ditutup - Recap Harian', true);
         showToast('Sesi ditutup & Recap Harian tersimpan');
       };
 
       // =========================================================================
-      // 8. CRUD PENGATURAN MENU
+      // 8. CRUD PENGATURAN MENU & BANK
       // =========================================================================
+      const updateMenuFormProfitPreview = () => {
+        const price = Number(document.getElementById('menuPriceInput').value) || 0;
+        const hpp = Number(document.getElementById('menuHppInput').value) || 0;
+        const { profit, margin } = calcProfitInfo(price, hpp);
+        const el = document.getElementById('menuFormProfitPreview');
+        el.textContent = `${formatRupiah(profit)} (${margin}%)`;
+        el.className = profit >= 0
+          ? 'font-extrabold text-emerald-600 dark:text-emerald-400'
+          : 'font-extrabold text-rose-500';
+      };
+
       const openMenuFormModal = (menuId = null) => {
         const formTitle = document.getElementById('menuFormTitle');
         const idInput = document.getElementById('menuIdInput');
         const nameInput = document.getElementById('menuNameInput');
         const catInput = document.getElementById('menuCategoryInput');
         const priceInput = document.getElementById('menuPriceInput');
+        const hppInput = document.getElementById('menuHppInput');
 
         if (menuId) {
           const menu = state.menus.find((m) => m.id === menuId);
@@ -1276,13 +2174,16 @@
           nameInput.value = menu.name;
           catInput.value = menu.category;
           priceInput.value = menu.price;
+          hppInput.value = menu.hpp || 0;
         } else {
           formTitle.textContent = 'Tambah Menu Baru';
           idInput.value = '';
           nameInput.value = '';
           catInput.value = 'Bakso';
           priceInput.value = '';
+          hppInput.value = '0';
         }
+        updateMenuFormProfitPreview();
         openModal('menuFormModal');
       };
 
@@ -1292,6 +2193,41 @@
         state.menuToDeleteId = menuId;
         document.getElementById('deleteMenuNameText').textContent = `"${menu.name}" akan dihapus dari daftar menu kasir.`;
         openModal('deleteMenuModal');
+      };
+
+      const openBankFormModal = (bankId = null) => {
+        const title = document.getElementById('bankFormTitle');
+        const idInput = document.getElementById('bankIdInput');
+        const nameInput = document.getElementById('bankNameInput');
+        const numInput = document.getElementById('bankNumberInput');
+        const holderInput = document.getElementById('bankHolderInput');
+
+        if (bankId) {
+          const bank = state.banks.find((b) => b.id === bankId);
+          if (!bank) return;
+          title.textContent = 'Edit Rekening Bank';
+          idInput.value = bank.id;
+          nameInput.value = bank.bankName;
+          numInput.value = bank.accountNumber;
+          holderInput.value = bank.accountHolder;
+        } else {
+          title.textContent = 'Tambah Rekening Bank';
+          idInput.value = '';
+          nameInput.value = '';
+          numInput.value = '';
+          holderInput.value = '';
+        }
+        openModal('bankFormModal');
+      };
+
+      const deleteBankAccount = (bankId) => {
+        state.banks = state.banks.filter((b) => b.id !== bankId);
+        if (state.selectedBankId === bankId) {
+          state.selectedBankId = state.banks[0] ? state.banks[0].id : null;
+        }
+        saveLS(STORAGE_KEYS.BANKS, state.banks);
+        renderBankSettings();
+        showToast('Rekening bank dihapus');
       };
 
       // =========================================================================
@@ -1304,15 +2240,13 @@
         });
         document.getElementById(`view-${tabName}`).classList.remove('hidden');
 
-        // Styling tab desktop
         document.querySelectorAll('.nav-tab').forEach((btn) => {
           const active = btn.dataset.tab === tabName;
           btn.className = active
-            ? 'nav-tab flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-white dark:bg-charcoal-900 text-amber-600 dark:text-amber-400 shadow-sm'
-            : 'nav-tab flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-gray-600 dark:text-gray-300 hover:text-charcoal-800 dark:hover:text-white';
+            ? 'nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 bg-white dark:bg-charcoal-900 text-amber-600 dark:text-amber-400 shadow-sm'
+            : 'nav-tab flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 text-gray-600 dark:text-gray-300 hover:text-charcoal-800 dark:hover:text-white';
         });
 
-        // Styling tab mobile
         document.querySelectorAll('.nav-tab-mobile').forEach((btn) => {
           const active = btn.dataset.tab === tabName;
           btn.className = active
@@ -1321,24 +2255,44 @@
         });
 
         renderCart();
+        if (tabName === 'hpp') {
+          renderHppCalculator();
+          renderHppMenuTable();
+        }
         if (tabName === 'recap') renderRecapHistory();
-        if (tabName === 'menu') renderMenuManagementTable();
+        if (tabName === 'menu') {
+          renderMenuManagementTable();
+          renderQrisSettings();
+          renderBankSettings();
+        }
       };
 
       // =========================================================================
       // 10. EVENT LISTENERS
       // =========================================================================
       const bindGlobalEvents = () => {
+        // Gerbang Kode Akses
+        document.getElementById('btnFillAccessCode').addEventListener('click', () => {
+          document.getElementById('accessCodeInput').value = ACCESS_CODE;
+          document.getElementById('accessCodeError').classList.add('hidden');
+        });
+        document.getElementById('accessGateForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          handleUnlockStore(document.getElementById('accessCodeInput').value);
+        });
+
         // Tab Navigasi
         document.querySelectorAll('.nav-tab, .nav-tab-mobile').forEach((btn) => {
           btn.addEventListener('click', () => switchTab(btn.dataset.tab));
         });
 
-        // Dark Mode Toggle
-        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        // Dark Mode Toggle (Header & Gerbang)
+        const toggleDarkTheme = () => {
           const isDark = document.documentElement.classList.toggle('dark');
           saveLS(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
-        });
+        };
+        document.getElementById('themeToggleBtn').addEventListener('click', toggleDarkTheme);
+        document.getElementById('gateThemeToggleBtn').addEventListener('click', toggleDarkTheme);
 
         // Pencarian Menu
         document.getElementById('searchMenuInput').addEventListener('input', (e) => {
@@ -1360,7 +2314,7 @@
           });
         });
 
-        // Metode Pembayaran
+        // Metode Pembayaran & Cetak Struk
         document.querySelectorAll('.pay-method-btn').forEach((btn) => {
           btn.addEventListener('click', () => setPaymentMethod(btn.dataset.payMethod));
         });
@@ -1373,36 +2327,81 @@
           });
         });
         document.getElementById('btnConfirmPayment').addEventListener('click', confirmPayment);
+        document.getElementById('btnPrintReceipt').addEventListener('click', () => printReceiptTx(state.lastReceiptTx));
         document.getElementById('btnNewTransaction').addEventListener('click', () => closeModal('receiptModal'));
 
-        // Tutup Toko
+        // Tutup Toko & Cetak Recap
         document.getElementById('btnCloseStore').addEventListener('click', () => openModal('closeStoreConfirmModal'));
         document.getElementById('btnConfirmCloseStore').addEventListener('click', closeStoreAndSaveRecap);
         document.getElementById('btnViewLiveSummary').addEventListener('click', () => {
           const liveRecap = calculateRecapData(state.session);
           showRecapModal(liveRecap, 'Recap Sesi Aktif (Berjalan)', false);
         });
+        document.getElementById('btnPrintRecap').addEventListener('click', () => printRecapSummary(state.lastDisplayedRecap));
+
+        // Kalkulator HPP & Laba
+        document.getElementById('calcMenuSelect').addEventListener('change', (e) => {
+          loadSelectedMenuIntoHppCalc(e.target.value);
+        });
+        document.getElementById('btnSaveHppToMenu').addEventListener('click', () => {
+          const menu = state.menus.find((m) => m.id === state.selectedHppMenuId);
+          if (!menu) return;
+          const totalHpp = state.hppCalc.ingredients.reduce((sum, ing) => sum + (Number(ing.cost) || 0), 0);
+          menu.ingredients = state.hppCalc.ingredients.map((i) => ({ ...i }));
+          menu.hpp = totalHpp;
+          menu.price = Number(state.hppCalc.sellingPrice) || menu.price;
+          saveLS(STORAGE_KEYS.MENU, state.menus);
+          renderHppMenuTable();
+          renderMenuManagementTable();
+          renderMenuGrid();
+          updateHeaderStatus();
+          showToast(`Rincian bahan & HPP "${menu.name}" disimpan`);
+        });
+        document.getElementById('btnAddIngredientRow').addEventListener('click', () => {
+          state.hppCalc.ingredients.push({ id: generateId('ing'), name: 'Bahan Tambahan', cost: 1000 });
+          saveLS(STORAGE_KEYS.HPP_CALC, state.hppCalc);
+          renderHppCalculator();
+        });
+        document.getElementById('calcSellingPriceInput').addEventListener('input', (e) => {
+          state.hppCalc.sellingPrice = Number(e.target.value) || 0;
+          saveLS(STORAGE_KEYS.HPP_CALC, state.hppCalc);
+          updateHppSummaryNumbers();
+        });
+        document.getElementById('calcTargetMarginInput').addEventListener('input', (e) => {
+          state.hppCalc.targetMargin = Number(e.target.value) || 0;
+          saveLS(STORAGE_KEYS.HPP_CALC, state.hppCalc);
+          updateHppSummaryNumbers();
+        });
+        document.getElementById('calcDailyPortionsInput').addEventListener('input', (e) => {
+          state.hppCalc.dailyPortions = Number(e.target.value) || 0;
+          saveLS(STORAGE_KEYS.HPP_CALC, state.hppCalc);
+          updateHppSummaryNumbers();
+        });
 
         // CRUD Menu
         document.getElementById('btnAddMenu').addEventListener('click', () => openMenuFormModal());
+        document.getElementById('menuPriceInput').addEventListener('input', updateMenuFormProfitPreview);
+        document.getElementById('menuHppInput').addEventListener('input', updateMenuFormProfitPreview);
+
         document.getElementById('menuForm').addEventListener('submit', (e) => {
           e.preventDefault();
           const id = document.getElementById('menuIdInput').value;
           const name = document.getElementById('menuNameInput').value.trim();
           const category = document.getElementById('menuCategoryInput').value;
           const price = Number(document.getElementById('menuPriceInput').value) || 0;
+          const hpp = Math.max(Number(document.getElementById('menuHppInput').value) || 0, 0);
 
           if (!name || price < 500) {
-            showToast('Isi nama menu dan harga yang valid', 'error');
+            showToast('Isi nama menu dan harga jual yang valid', 'error');
             return;
           }
 
           if (id) {
             const idx = state.menus.findIndex((m) => m.id === id);
-            if (idx !== -1) state.menus[idx] = { id, name, category, price };
+            if (idx !== -1) state.menus[idx] = { id, name, category, price, hpp };
             showToast('Menu berhasil diperbarui');
           } else {
-            state.menus.push({ id: generateId('m'), name, category, price });
+            state.menus.push({ id: generateId('m'), name, category, price, hpp });
             showToast('Menu baru berhasil ditambahkan');
           }
 
@@ -1410,6 +2409,7 @@
           closeModal('menuFormModal');
           renderMenuGrid();
           renderMenuManagementTable();
+          renderHppMenuTable();
         });
 
         document.getElementById('btnConfirmDeleteMenu').addEventListener('click', () => {
@@ -1423,7 +2423,70 @@
           renderMenuGrid();
           renderCart();
           renderMenuManagementTable();
+          renderHppMenuTable();
           showToast('Menu telah dihapus');
+        });
+
+        // Upload & Hapus QRIS
+        document.getElementById('qrisMerchantLabelInput').addEventListener('input', (e) => {
+          state.qris.label = e.target.value;
+          saveLS(STORAGE_KEYS.QRIS, state.qris);
+          renderQrisSettings();
+        });
+
+        document.getElementById('qrisFileInput').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          if (!file.type.startsWith('image/')) {
+            showToast('Pilih file gambar QRIS yang valid', 'error');
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () => {
+            state.qris.imageDataUrl = String(reader.result || '');
+            saveLS(STORAGE_KEYS.QRIS, state.qris);
+            renderQrisSettings();
+            showToast('Gambar QRIS berhasil disimpan');
+          };
+          reader.readAsDataURL(file);
+          e.target.value = '';
+        });
+
+        document.getElementById('btnRemoveQris').addEventListener('click', () => {
+          state.qris.imageDataUrl = '';
+          saveLS(STORAGE_KEYS.QRIS, state.qris);
+          renderQrisSettings();
+          showToast('Gambar QRIS dihapus');
+        });
+
+        // CRUD Bank
+        document.getElementById('btnAddBank').addEventListener('click', () => openBankFormModal());
+        document.getElementById('bankForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const id = document.getElementById('bankIdInput').value;
+          const bankName = document.getElementById('bankNameInput').value.trim();
+          const accountNumber = document.getElementById('bankNumberInput').value.trim();
+          const accountHolder = document.getElementById('bankHolderInput').value.trim();
+
+          if (!bankName || !accountNumber || !accountHolder) {
+            showToast('Lengkapi semua data rekening bank', 'error');
+            return;
+          }
+
+          if (id) {
+            const idx = state.banks.findIndex((b) => b.id === id);
+            if (idx !== -1) state.banks[idx] = { id, bankName, accountNumber, accountHolder };
+            showToast('Rekening bank diperbarui');
+          } else {
+            const newBank = { id: generateId('b'), bankName, accountNumber, accountHolder };
+            state.banks.push(newBank);
+            state.selectedBankId = newBank.id;
+            showToast('Rekening bank ditambahkan');
+          }
+
+          saveLS(STORAGE_KEYS.BANKS, state.banks);
+          closeModal('bankFormModal');
+          renderBankSettings();
         });
       };
 
@@ -1438,7 +2501,12 @@
       renderCart();
       renderRecapHistory();
       renderMenuManagementTable();
+      renderQrisSettings();
+      renderBankSettings();
+      renderHppCalculator();
+      renderHppMenuTable();
       bindGlobalEvents();
+      syncGateVisibility();
     })();
   </script>
 </body>
